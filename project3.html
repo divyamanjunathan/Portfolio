@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Zone | UX/UI Case Study</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg-light: #F4F2FF;
+  --card: #ffffff;
+  --text: #252238;
+  --muted: #77748A;
+  --line: #E7E3F2;
+  --primary: #9381FF;
+  --primary-dark: #705CD7;
+  --shadow: 0 10px 30px rgba(37, 34, 56, 0.06);
+  --shadow-hover: 0 18px 45px rgba(37, 34, 56, 0.12);
+  --radius: 22px;
+  --container: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-light);
+}
+
+h1, h2, h3, h4, p { margin-top: 0; }
+
+.container { max-width: var(--container); }
+
+/* NAVBAR */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--bg-light);
+  padding: 12px 0;
+}
+
+.custom-navbar {
+  background: var(--bg-light);
+  padding: 12px 0;
+}
+
+.nav-wrap {
+  width: 100%;
+  max-width: 1215px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  color: var(--primary-dark);
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* HERO */
+
+.hero-clean {
+  background: var(--bg-light);
+  padding: 60px 0 45px;
+}
+
+.hero-clean .container { max-width: 1000px; }
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 40px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+}
+
+.hero-left {
+  border-right: 1px solid #DCD7EB;
+  padding-right: 25px;
+}
+
+.meta-block { margin-bottom: 22px; }
+
+.meta-block span {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #999;
+  display: block;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.meta-block p {
+  font-size: 1rem;
+  margin: 0;
+  color: #333;
+}
+
+.hero-right { padding-left: 10px; }
+
+.content-block { margin-bottom: 30px; }
+
+.content-block h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.content-block p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* GENERAL SECTIONS */
+
+.case-section,
+.role-section,
+.prototype-section {
+  padding: 60px 0;
+  background-color: var(--bg-light);
+}
+
+.section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.case-section p {
+  font-size: 0.96rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* PROBLEM CARDS */
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.problem-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+  transition: .3s ease;
+}
+
+.problem-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.problem-number {
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.problem-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.problem-card p {
+  font-size: .88rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* SOLUTION */
+
+.solution-content {
+  max-width: 1000px;
+  margin-top: 25px;
+  padding-left: 22px;
+  border-left: 3px solid var(--primary);
+}
+
+.solution-content p {
+  color: #555;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* INTERACTIVE ROLE SECTION */
+
+
+/* MY ROLE & CONTRIBUTIONS */
+
+.role-section {
+  padding: 60px 0;
+  background: #29243E;
+  color: white;
+}
+
+.role-section .container {
+  max-width: 1000px;
+}
+
+.role-section .section-label {
+  color: #B8AAFF;
+}
+
+.role-section .section-title {
+  color: white;
+}
+
+.role-intro {
+  color: #C5C0D4;
+  max-width: 1000px;
+  font-size: .95rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.role-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 65px;
+  margin-top: 45px;
+  align-items: start;
+}
+
+/* LEFT TABS */
+
+.role-tabs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255,255,255,.17);
+}
+
+.role-tab {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.17);
+  background: transparent;
+  color: #BEB9CE;
+  text-align: left;
+  padding: 22px 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  transition: .25s ease;
+  cursor: pointer;
+}
+
+.role-tab:hover,
+.role-tab.active {
+  color: white;
+}
+
+.role-tab.active {
+  padding-left: 16px;
+  border-left: 3px solid #A99AFF;
+}
+
+.role-tab span {
+  color: #A99AFF;
+}
+
+/* RIGHT CONTENT */
+
+.role-detail {
+  min-width: 0;
+  min-height: 280px;
+  padding: 15px 0;
+  animation: fadeUp .35s ease;
+}
+
+.role-detail .role-count {
+  color: #B8AAFF;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.role-detail h3 {
+  color: white;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.role-detail p {
+  color: #C5C0D4;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.role-detail ul {
+  padding-left: 18px;
+  color: #D1CCDF;
+  line-height: 2.1;
+  font-size: 14px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .role-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 35px;
+  }
+
+  .role-detail {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .role-section {
+    padding: 45px 0;
+  }
+
+  .role-tab {
+    font-size: 15px;
+    padding: 18px 5px;
+  }
+
+  .role-detail h3 {
+    font-size: 26px;
+  }
+}
+
+/* DESIGN HIGHLIGHTS */
+
+.design-story {
+  margin-top: 55px;
+  padding: 10px 0 45px;
+  border-bottom: 1px solid #E2DDEE;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 45px;
+  align-items: start;
+  width: 100%;
+}
+
+.story-left {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.story-header {
+  width: 100%;
+  margin: 0 0 22px;
+}
+
+.story-tag {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--primary-dark);
+  background: #EEEAFE;
+  padding: 6px 12px;
+  border-radius: 30px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.story-header h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.story-header p {
+  font-size: .93rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.story-description {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.story-description p {
+  color: #656174;
+  font-size: .92rem;
+  line-height: 1.85;
+  margin-bottom: 17px;
+}
+
+.story-description ul {
+  padding-left: 19px;
+  color: #656174;
+  font-size: .88rem;
+  margin-bottom: 0;
+}
+
+.story-description li {
+  margin-bottom: 10px;
+  padding-left: 3px;
+}
+
+.story-description li::marker { color: var(--primary); }
+
+.design-note {
+  margin-top: 20px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #EEEAFE;
+  color: #5E568B;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+/* IMAGE GALLERY */
+
+.screen-gallery-wrap {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.screen-gallery {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 3px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #B9ACFF #EAE6F5;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen-gallery::-webkit-scrollbar { height: 6px; }
+
+.screen-gallery::-webkit-scrollbar-track {
+  background: #EAE6F5;
+  border-radius: 10px;
+}
+
+.screen-gallery::-webkit-scrollbar-thumb {
+  background: #B9ACFF;
+  border-radius: 10px;
+}
+
+.screen-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 8px;
+  text-align: center;
+  cursor: zoom-in;
+  transition: .3s ease;
+}
+
+.screen-card img {
+  width: 100%;
+  height: 510px;
+  object-fit: contain;
+  object-position: center top;
+  display: block;
+  border-radius: 12px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.screen-caption {
+  font-size: .82rem;
+  color: #6B687B;
+  margin: 13px 0 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+/*
+GALLERY ARROWS
+The controls are positioned over the image area,
+one on each side and vertically centered.
+*/
+
+.gallery-controls {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.gallery-buttons {
+  display: contents;
+}
+
+.gallery-button {
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(220, 215, 235, .95);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  color: #5E568B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(37, 34, 56, .12);
+  transition: .25s ease;
+  pointer-events: auto;
+}
+
+.gallery-prev { left: 10px; }
+.gallery-next { right: 10px; }
+
+.gallery-button:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gallery-button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.gallery-button:focus-visible {
+  outline: 3px solid rgba(147, 129, 255, .4);
+  outline-offset: 3px;
+}
+
+/* AI SECTION */
+
+.ai-card {
+  background: var(--text);
+  color: white;
+  border-radius: 24px;
+  padding: 35px;
+  margin-top: 32px;
+  box-shadow: var(--shadow);
+}
+
+.ai-card .section-title { color: white; }
+
+.ai-card .section-intro {
+  color: #D3CEE9;
+  margin-left: 0;
+}
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.ai-phone {
+  max-width: 340px;
+  width: 100%;
+  margin: auto;
+  padding: 25px;
+  border-radius: 27px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.ai-phone h3 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.ai-phone p {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.ai-prompt {
+  background: #F0ECFF;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 17px 0;
+  color: #5E4DB5;
+  font-size: .85rem;
+}
+
+.ai-chip {
+  display: inline-block;
+  background: #EEEAFE;
+  color: #5E4DB5;
+  padding: 7px 11px;
+  border-radius: 30px;
+  margin: 3px;
+  font-size: .7rem;
+}
+
+.ai-result {
+  border: 1px solid #EAE7F1;
+  border-radius: 13px;
+  padding: 13px;
+  margin-top: 12px;
+  font-size: .83rem;
+}
+
+.ai-result small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ai-demo h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.ai-demo p {
+  color: #D3CEE9;
+  font-size: .9rem;
+}
+
+.ai-demo label {
+  display: block;
+  font-size: .8rem;
+  margin: 15px 0 6px;
+}
+
+.ai-demo select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #5A5472;
+  border-radius: 10px;
+  background: #353047;
+  color: white;
+}
+
+.ai-demo button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.ai-demo button:hover { background: var(--primary-dark); }
+
+.ai-output {
+  display: none;
+  background: #353047;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 15px;
+  color: white;
+  font-size: .85rem;
+}
+
+/* PROTOTYPE */
+
+.prototype-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.prototype-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.prototype-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.prototype-header p {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.prototype-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.prototype-frame iframe {
+  width: 100%;
+  height: 620px;
+  border: none;
+  display: block;
+}
+
+.prototype-cta {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-prototype {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+  transition: all .3s ease;
+}
+
+.btn-prototype:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(124,108,255,.22);
+}
+
+/* FEATURES */
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.feature-list li {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  color: #656174;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+.feature-list strong { color: var(--text); }
+
+/* TESTING */
+
+.testing-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.testing-card li {
+  color: #656174;
+  margin-bottom: 10px;
+  font-size: .9rem;
+}
+
+/* REFLECTION */
+
+.reflection-wrap p {
+  color: #4b5563;
+  margin-bottom: 14px;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 0;
+  padding: 80px 20px;
+  background: var(--text);
+  color: #fff;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.footer-left {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-title {
+  font-size: 14px;
+  color: #B6B0D0;
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  transition: color .3s ease;
+}
+
+.footer-column a:hover { color: #B9ACFF; }
+
+.footer-cta h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.footer-cta p {
+  font-size: 14px;
+  color: #D3CEE9;
+  margin-bottom: 20px;
+}
+
+.footer-btn {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all .3s ease;
+  display: inline-block;
+}
+
+.footer-btn:hover {
+  background: #fff;
+  color: var(--text);
+  transform: translateY(-3px);
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  background: rgba(25,22,40,.94);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  cursor: zoom-out;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 36px;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .screen-card img { height: 470px; }
+}
+
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-left {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding-right: 0;
+    padding-bottom: 18px;
+  }
+
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    align-items: start;
+  }
+
+  .story-left { width: 100%; }
+
+  .story-header { margin-bottom: 16px; }
+
+  .screen-gallery-wrap { width: 100%; }
+
+  .screen-card img { height: 470px; }
+
+  .ai-layout { grid-template-columns: 1fr; }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.8rem; }
+
+  .case-section,
+  .role-section,
+  .prototype-section {
+    padding: 45px 0;
+  }
+
+  .problem-grid,
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .prototype-frame iframe { height: 500px; }
+
+  .footer-inner { grid-template-columns: 1fr; }
+
+  .role-detail {
+    grid-template-columns: 65px 1fr;
+    gap: 16px;
+  }
+
+  .role-detail-number { font-size: 2.8rem; }
+
+  .story-layout { gap: 22px; }
+
+  .screen-card img { height: 450px; }
+
+  .ai-card { padding: 25px; }
+}
+
+@media (max-width: 576px) {
+  .prototype-card { padding: 18px; }
+
+  .nav-wrap { padding: 0 14px; }
+
+  .prototype-frame iframe { height: 420px; }
+
+  .story-layout { gap: 18px; }
+
+  .screen-card img { height: 400px; }
+
+  .role-tabs { gap: 8px; }
+
+  .role-tab {
+    font-size: .78rem;
+    padding: 9px 13px;
+  }
+
+  .role-detail {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .role-detail-number { font-size: 2.3rem; }
+
+  .gallery-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery-prev { left: 7px; }
+  .gallery-next { right: 7px; }
+
+  .ai-card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar custom-navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="navbar-brand fw-semibold">
+      <img src="logo.png" alt="Logo" height="44">
+    </a>
+
+    <a href="work.html" class="btn btn-outline-dark rounded-pill px-3">
+      Back to Work
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero-clean">
+  <div class="container">
+    <h1 class="hero-title">Food Zone</h1>
+    <p class="hero-sub">Food Ordering App ✦ UI/UX Design & Product Design</p>
+
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="meta-block">
+          <span>Role</span>
+          <p>UI/UX Designer & Product Designer</p>
+        </div>
+
+        <div class="meta-block">
+          <span>Organization</span>
+          <p>Excelnica</p>
+        </div>
+
+        <div class="meta-block">
+          <span>Tools</span>
+          <p>Figma</p>
+        </div>
+
+        <div class="meta-block">
+          <span>Focus</span>
+          <p>Food Discovery, UI Design, Interaction Design, Prototyping</p>
+        </div>
+
+        <div class="meta-block">
+          <span>Project Type</span>
+          <p>Internship Project</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="content-block">
+          <h3>Project Overview</h3>
+          <p>
+            Food Zone is a food ordering app concept focused on
+            making it easier for users to discover different
+            cuisines, explore dishes, and place food orders.
+            During my internship at Excelnica, I worked on
+            designing the app screens and organizing the main
+            food ordering journey.
+          </p>
+        </div>
+
+        <div class="content-block">
+          <h3>Design Focus</h3>
+          <p>
+            My focus was on creating a more organized food
+            discovery experience, simplifying the steps involved
+            in ordering, and making delivery information easier
+            to follow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 — PROBLEM -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="section-label">01 - THE CHALLENGE</div>
+    <h2 class="section-title">Problem</h2>
+
+    <p>
+      While reviewing the food ordering experience, I noticed
+      opportunities to make food discovery, ordering, and
+      delivery tracking clearer. Food options could feel
+      scattered, the ordering journey needed better structure,
+      and users needed clearer guidance when something went wrong.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-number">01</span>
+        <h4>Scattered Food Options</h4>
+        <p>
+          Users could find it difficult to discover specific
+          cuisines when food options were not clearly organized.
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <span class="problem-number">02</span>
+        <h4>Complicated Ordering</h4>
+        <p>
+          The journey from selecting a dish to completing
+          checkout needed a clearer and more structured flow.
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <span class="problem-number">03</span>
+        <h4>Unclear Delivery Tracking</h4>
+        <p>
+          Users needed better visibility into their order
+          confirmation and delivery progress.
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <span class="problem-number">04</span>
+        <h4>Limited Error Guidance</h4>
+        <p>
+          When an issue occurs, users should understand what
+          went wrong and what action they need to take next.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — SOLUTION -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="section-label">02 - THE APPROACH</div>
+    <h2 class="section-title">Solution</h2>
+
+    <div class="solution-content">
+      <p>
+        I focused on organizing the Food Zone experience into
+        clear steps, from getting started and discovering
+        cuisines to selecting dishes, checking out, and
+        tracking an order. Dedicated cuisine sections help
+        organize food options, while separate cart, delivery,
+        payment, and tracking screens represent the main
+        stages of the ordering journey.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — MY DESIGN APPROACH -->
+
+<section class="role-section" id="role">
+  <div class="container">
+
+    <div class="section-label">03 - MY DESIGN APPROACH</div>
+
+    <h2 class="section-title">DESIGN DECISIONS</h2>
+
+    <p class="role-intro">
+      I approached the Food Zone design by focusing on the complete food ordering experience. My goal was to create an interface that makes it easier for users to discover food, explore options, and complete their orders through a clear and connected journey.
+    </p>
+
+    <div class="role-layout">
+
+      <!-- LEFT: INTERACTIVE TABS -->
+      <div class="role-tabs" role="tablist" aria-label="My design approach">
+
+        <button class="role-tab active"
+                data-role="ux"
+                role="tab"
+                aria-selected="true"
+                aria-controls="roleDetail">
+          Understanding the Experience <span>↗</span>
+        </button>
+
+        <button class="role-tab"
+                data-role="ui"
+                role="tab"
+                aria-selected="false"
+                aria-controls="roleDetail">
+          Structuring the User Journey <span>↗</span>
+        </button>
+
+        <button class="role-tab"
+                data-role="flow"
+                role="tab"
+                aria-selected="false"
+                aria-controls="roleDetail">
+          Designing the Interface <span>↗</span>
+        </button>
+
+        <button class="role-tab"
+                data-role="visual"
+                role="tab"
+                aria-selected="false"
+                aria-controls="roleDetail">
+          Bringing the Experience Together <span>↗</span>
+        </button>
+
+      </div>
+
+      <!-- RIGHT: SELECTED APPROACH -->
+      <div class="role-detail"
+           id="roleDetail"
+           role="tabpanel"
+           aria-live="polite">
+
+        <div class="role-count">01 - DESIGN DECISIONS</div>
+
+        <h3>Understanding the Experience</h3>
+
+        <p>
+          I started by exploring the key stages of a food ordering app,
+          from discovering restaurants and browsing food categories to
+          placing an order. This helped me understand the different screens
+          and interactions needed to create a complete experience.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+  
+
+<!-- 04 — DESIGN HIGHLIGHTS -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">04 - DESIGN SHOWCASE</div>
+      <h2 class="section-title">Design Highlights</h2>
+      <p class="section-intro">
+        Explore the app screens in sequence. Each gallery
+        highlights a different stage of the Food Zone experience.
+      </p>
+    </div>
+
+    <!-- STORY 01: ONBOARDING -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">01 · Getting Started</span>
+            <h3>A welcoming first experience</h3>
+            <p>
+              The initial screens introduce Food Zone and provide
+              the entry points for users to access the app.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              I designed the onboarding and account screens
+              to represent the beginning of the user journey.
+              These screens guide users from the welcome
+              experience toward accessing the app.
+            </p>
+            <ul>
+              <li>Welcome screen</li>
+              <li>App introduction</li>
+              <li>Sign-in experience</li>
+              <li>Sign-up experience</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 1.webp" alt="Welcome screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Welcome</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 3.webp" alt="Introduction screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">02 - Introduction</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 4.webp" alt="Sign in screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">03 - Sign In</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 5.webp" alt="Sign up screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">04 - Sign Up</p>
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="gallery-buttons">
+              <button class="gallery-button gallery-prev" aria-label="Previous screen"
+                      type="button">←</button>
+              <button class="gallery-button gallery-next" aria-label="Next screen"
+                      type="button">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 02: HOME -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">02 · Home Experience</span>
+            <h3>A central place to explore food</h3>
+            <p>
+              The home screen acts as the starting point for
+              browsing the menu and exploring the app.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              The home screen brings the food discovery
+              experience together and provides a starting
+              point for exploring the available menu.
+            </p>
+            <ul>
+              <li>Introduces the main menu.</li>
+              <li>Connects users to food discovery.</li>
+              <li>Provides a starting point for browsing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 2.webp" alt="Food Zone home screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Home / Menu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 03: CUISINE DISCOVERY -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">03 · Cuisine Discovery</span>
+            <h3>Making it easier to find different cuisines</h3>
+            <p>
+              Separate cuisine categories help organize food
+              options and make browsing more structured.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              One of the main design decisions was to create
+              dedicated sections for different cuisines.
+              This gives users a more organized way to explore
+              food instead of browsing through scattered options.
+            </p>
+            <ul>
+              <li>Dedicated cuisine category listing.</li>
+              <li>Indian food section.</li>
+              <li>American food section.</li>
+              <li>Korean food section.</li>
+            </ul>
+
+            <div class="design-note">
+              <strong>Design decision:</strong>
+              Organizing food by cuisine creates a clearer
+              browsing structure and helps users narrow
+              down their choices.
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 7.webp" alt="Cuisine categories"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Cuisine Categories</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 8.webp" alt="Indian cuisine"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">02 - Indian Cuisine</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 9.webp" alt="American cuisine"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">03 - American Cuisine</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 10.webp" alt="Korean cuisine"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">04 - Korean Cuisine</p>
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="gallery-buttons">
+              <button class="gallery-button gallery-prev" aria-label="Previous screen"
+                      type="button">←</button>
+              <button class="gallery-button gallery-next" aria-label="Next screen"
+                      type="button">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 04: DISH DETAILS -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">04 · Dish Selection</span>
+            <h3>Exploring individual dishes</h3>
+            <p>
+              Once users find a cuisine, they can explore
+              individual food items before ordering.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              The dish details screen represents the next step
+              after browsing. It provides a dedicated view of
+              the selected dish and connects food discovery
+              with the ordering journey.
+            </p>
+            <ul>
+              <li>Dedicated dish details screen.</li>
+              <li>Transition from browsing to selection.</li>
+              <li>Connects food discovery with the cart.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 11.webp" alt="Biryani details screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Biryani / Dish Details</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 05: CHECKOUT -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">05 · Ordering & Checkout</span>
+            <h3>Structuring the ordering journey</h3>
+            <p>
+              Separate screens represent the main stages
+              of reviewing an order, entering delivery details,
+              and selecting a payment option.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              The checkout experience is represented through
+              individual screens so users can review their
+              selected food, provide delivery information,
+              and choose how to pay.
+            </p>
+            <ul>
+              <li>Review selected items in the cart.</li>
+              <li>Provide delivery details.</li>
+              <li>Choose a payment option.</li>
+            </ul>
+
+            <div class="design-note">
+              <strong>Future improvement:</strong>
+              Add a visible checkout progress indicator,
+              inline validation, and clear error messages
+              to make the flow easier to understand.
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 12.webp" alt="Cart screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Cart / Order Summary</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 15.webp" alt="Delivery details screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">02 - Delivery Details</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 16.webp" alt="Payment options screen"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">03 - Payment Options</p>
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="gallery-buttons">
+              <button class="gallery-button gallery-prev" aria-label="Previous screen"
+                      type="button">←</button>
+              <button class="gallery-button gallery-next" aria-label="Next screen"
+                      type="button">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 06: TRACKING -->
+
+    <div class="design-story">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="story-header">
+            <span class="story-tag">06 · Order Tracking</span>
+            <h3>Keeping users informed after checkout</h3>
+            <p>
+              The post-checkout screens represent order
+              confirmation and delivery tracking.
+            </p>
+          </div>
+
+          <div class="story-description">
+            <p>
+              After placing an order, users move to the
+              confirmation screen and can follow their
+              delivery through the tracking experience.
+            </p>
+            <ul>
+              <li>Confirms the order.</li>
+              <li>Provides a separate tracking experience.</li>
+              <li>Shows the next stage of the ordering journey.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="screen-gallery-wrap">
+          <div class="screen-gallery">
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 13.webp" alt="Order confirmation"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">01 - Order Confirmation</p>
+            </div>
+            <div class="screen-card">
+              <img src="iPhone 14 & 15 Pro - 14.webp" alt="Order tracking"
+                   onclick="openLightbox(this)">
+              <p class="screen-caption">02 - Order Tracking</p>
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="gallery-buttons">
+              <button class="gallery-button gallery-prev" aria-label="Previous screen"
+                      type="button">←</button>
+              <button class="gallery-button gallery-next" aria-label="Next screen"
+                      type="button">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — AI CONCEPT -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="section-label">05 - ADDITIONAL CONCEPT</div>
+    <h2 class="section-title">Exploring AI-powered food discovery</h2>
+
+    <p>
+      As an independent extension of the original Food Zone
+      project, I explored how AI could make food discovery
+      more personalized. Instead of manually browsing multiple
+      categories, users could describe what they feel like
+      eating in their own words.
+    </p>
+
+    <div class="ai-card">
+      <div class="section-label">AI EXPERIENCE CONCEPT</div>
+      <h2 class="section-title">What are you craving today?</h2>
+
+      <p class="section-intro">
+        A conversational food discovery concept that turns
+        natural-language preferences into editable food filters.
+      </p>
+
+      <div class="ai-layout">
+        <div class="ai-phone">
+          <span style="font-size:12px;color:#9381FF;font-weight:700">
+            foodzone. ✦ AI discovery
+          </span>
+
+          <h3>What are you craving today?</h3>
+          <p>
+            Tell us what you feel like eating. We'll help
+            you discover something you might enjoy.
+          </p>
+
+          <div class="ai-prompt">
+            "I'm craving spicy Indian food under ₹400."
+          </div>
+
+          <p style="font-weight:700;font-size:11px">YOUR PREFERENCES</p>
+          <span class="ai-chip">Indian</span>
+          <span class="ai-chip">Spicy</span>
+          <span class="ai-chip">Under ₹400</span>
+
+          <p style="font-weight:700;font-size:11px;margin-top:22px">
+            SUGGESTED FOR YOU
+          </p>
+
+          <div class="ai-result">
+            <strong>🍛 Chicken Biryani</strong>
+            <small>Indian · Spicy · Example price ₹360</small>
+          </div>
+
+          <div class="ai-result">
+            <strong>🥘 Paneer Tikka Masala</strong>
+            <small>Indian · Spicy · Example price ₹280</small>
+          </div>
+
+          <p style="font-size:10px;margin-top:14px">
+            Illustrative concept - not live menu results.
+          </p>
+        </div>
+
+        <div class="ai-demo">
+          <h3>Try the concept</h3>
+          <p>
+            Explore how users could adjust their preferences
+            before receiving food suggestions.
+          </p>
+
+          <label for="aiCuisine">Cuisine</label>
+          <select id="aiCuisine">
+            <option>Indian</option>
+            <option>American</option>
+            <option>Korean</option>
+            <option>Any cuisine</option>
+          </select>
+
+          <label for="aiTaste">Taste preference</label>
+          <select id="aiTaste">
+            <option>Spicy</option>
+            <option>Mild</option>
+            <option>Sweet</option>
+            <option>Savory</option>
+          </select>
+
+          <label for="aiBudget">Budget</label>
+          <select id="aiBudget">
+            <option>Under ₹200</option>
+            <option>Under ₹400</option>
+            <option>Under ₹600</option>
+            <option>No budget limit</option>
+          </select>
+
+          <button onclick="generateAIResult()">Discover Food ✨</button>
+          <div class="ai-output" id="aiOutput"></div>
+        </div>
+      </div>
+
+      <p class="mt-4 small" style="color:#D3CEE9">
+        Note: This AI experience is a proposed portfolio
+        concept created separately from the original
+        Excelnica internship screens. The recommendations
+        and example prices are illustrative.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 - PROTOTYPE -->
+
+<section class="prototype-section">
+  <div class="container">
+    <div class="prototype-card">
+      <div class="prototype-header">
+        <div class="section-label">06 - PROTOTYPE</div>
+        <h2>Explore the Food Zone Experience</h2>
+        <p>
+          Explore the original Food Zone Figma design and
+          view the screens in more detail.
+        </p>
+      </div>
+
+      <div class="prototype-frame">
+        <iframe
+          src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F7dfly8kpdmIiOad4ZJJwY2%2Fdesign-2%3Fnode-id=0-1"
+          allowfullscreen
+          title="Food Zone Figma Design">
+        </iframe>
+      </div>
+
+      <div class="prototype-cta">
+        <a
+          href="https://www.figma.com/design/7dfly8kpdmIiOad4ZJJwY2/design-2?node-id=0-1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-prototype">
+          View Full Design in Figma
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 — KEY FEATURES -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="section-label">07 - HIGHLIGHTS</div>
+    <h2 class="section-title">Key Features</h2>
+
+    <ul class="feature-list">
+      <li>
+        <strong>Organized Cuisine Discovery:</strong>
+        Dedicated cuisine sections for exploring different
+        types of food.
+      </li>
+      <li>
+        <strong>Dish Details:</strong>
+        Individual food screens that connect browsing
+        with selecting an item.
+      </li>
+      <li>
+        <strong>Structured Ordering:</strong>
+        Separate cart, delivery, and payment screens
+        representing the checkout journey.
+      </li>
+      <li>
+        <strong>Order Tracking:</strong>
+        Confirmation and delivery tracking screens
+        for the post-checkout experience.
+      </li>
+      <li>
+        <strong>AI Food Discovery Concept:</strong>
+        A proposed conversational way to explore food
+        based on user preferences.
+      </li>
+      <li>
+        <strong>Interactive Prototype:</strong>
+        Figma design to explore the original app screens.
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- 08 — REFLECTION -->
+
+<section class="case-section">
+  <div class="container">
+    <div class="reflection-wrap">
+      <div class="section-label">08 - REFLECTION</div>
+      <h2 class="section-title">What I Learned</h2>
+
+      <p>
+        Working on Food Zone helped me understand how
+        individual app screens connect to form a complete
+        user experience. A food ordering app is not just
+        about designing attractive screens. It is also about
+        organizing information and helping users move from
+        discovering food to completing an order.
+      </p>
+
+      <p>
+        One of my main takeaways was the importance of
+        organizing information around the user's journey.
+        Separating cuisines, structuring checkout, and
+        providing order tracking screens helped me think
+        about the experience as a connected flow rather
+        than a collection of individual interfaces.
+      </p>
+
+      <p>
+        Exploring the additional AI concept also helped me
+        think about how AI could support a more personalized
+        experience while allowing users to review and edit
+        their preferences.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+  
+      <!-- NAME -->
+      <div class="footer-left">
+        Divya Manjunathan
+      </div>
+  
+      <!-- SITE -->
+      <div class="footer-column">
+        <div class="footer-title">Site</div>
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </div>
+  
+      <!-- SOCIAL -->
+      <div class="footer-column">
+        <div class="footer-title">Social</div>
+        <a href="mailto:divyamanjunathan04@email.com">Email</a>
+        <a href="https://www.linkedin.com/in/divya-manjunathan/">LinkedIn</a>
+      </div>
+  
+      <!-- CONTACT CTA -->
+      <div class="footer-cta">
+        <div class="footer-title">Connect</div>
+        <h3>Let’s work together</h3>
+        <p>Have a project, opportunity, or just want to connect?</p>
+        <a href="mailto:divyamanjunathan04@email.com" class="footer-btn">Contact Me</a>
+      </div>
+  
+    </div>
+  </footer>
+
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox"
+     id="lightbox"
+     onclick="closeLightbox()"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Expanded app screen">
+
+  <span class="lightbox-close" aria-label="Close">&times;</span>
+  <img id="lightboxImage" src="" alt="Expanded app screen">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* IMAGE LIGHTBOX */
+
+function openLightbox(image) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+});
+
+
+/* INTERACTIVE MY ROLE SECTION */
+
+
+/* INTERACTIVE MY DESIGN APPROACH SECTION */
+
+const roleContent = {
+  ux: {
+    count: "01 — DESIGN DECISIONS",
+    title: "Understanding the Experience",
+    description: "I started by exploring the key stages of a food ordering app, from discovering restaurants and browsing food categories to placing an order. This helped me understand the different screens and interactions needed to create a complete experience."
+  },
+
+  ui: {
+    count: "02 - DESIGN DECISIONS",
+    title: "Structuring the User Journey",
+    description: "I organized the experience into a logical flow, making sure each step naturally leads to the next. I focused on creating a simple journey from browsing cuisines and selecting dishes to reviewing the cart and completing checkout."
+  },
+
+  flow: {
+    count: "03 — DESIGN DECISIONS",
+    title: "Designing the Interface",
+    description: "I translated the user journey into mobile screens, focusing on visual hierarchy, consistent layouts, and clear navigation. I wanted the food options and important actions to be easy to identify without overwhelming the user."
+  },
+
+  visual: {
+    count: "04 — DESIGN DECISIONS",
+    title: "Bringing the Experience Together",
+    description: "I connected the individual screens into a complete ordering experience, including food selection, cart, delivery details, payment, order confirmation, and order tracking. This helped create a more cohesive experience beyond just browsing food."
+  }
+};
+
+const roleTabs = document.querySelectorAll(".role-tab");
+const roleDetail = document.getElementById("roleDetail");
+
+roleTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const selected = roleContent[tab.dataset.role];
+
+    if (!selected || !roleDetail) return;
+
+    roleTabs.forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+
+    roleDetail.innerHTML = `
+      <div class="role-count">${selected.count}</div>
+      <h3>${selected.title}</h3>
+      <p>${selected.description}</p>
+    `;
+
+    roleDetail.style.animation = "none";
+    void roleDetail.offsetWidth;
+    roleDetail.style.animation = "fadeUp .35s ease";
+  });
+});
+
+/* HORIZONTAL SCREEN GALLERIES */
+
+document.querySelectorAll('.screen-gallery-wrap').forEach((galleryWrap) => {
+  const gallery = galleryWrap.querySelector('.screen-gallery');
+  const cards = gallery.querySelectorAll('.screen-card');
+
+  const previousButton = galleryWrap.querySelector('.gallery-prev');
+  const nextButton = galleryWrap.querySelector('.gallery-next');
+
+  if (!gallery || !cards.length) return;
+
+  // A gallery with only one image does not need navigation arrows.
+  if (cards.length === 1) {
+    if (previousButton) previousButton.style.display = 'none';
+    if (nextButton) nextButton.style.display = 'none';
+    return;
+  }
+
+  function getCurrentIndex() {
+    const galleryLeft = gallery.getBoundingClientRect().left;
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.getBoundingClientRect().left - galleryLeft
+      );
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    return closestIndex;
+  }
+
+  function updateGalleryButtons() {
+    const currentIndex = getCurrentIndex();
+
+    if (previousButton) {
+      previousButton.disabled = currentIndex === 0;
+    }
+
+    if (nextButton) {
+      nextButton.disabled = currentIndex === cards.length - 1;
+    }
+  }
+
+  function scrollToCard(index) {
+    const safeIndex = Math.max(0, Math.min(index, cards.length - 1));
+
+    gallery.scrollTo({
+      left: cards[safeIndex].offsetLeft - cards[0].offsetLeft,
+      behavior: 'smooth'
+    });
+  }
+
+  if (previousButton) {
+    previousButton.addEventListener('click', () => {
+      scrollToCard(getCurrentIndex() - 1);
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener('click', () => {
+      scrollToCard(getCurrentIndex() + 1);
+    });
+  }
+
+  gallery.addEventListener('scroll', updateGalleryButtons);
+  window.addEventListener('resize', updateGalleryButtons);
+
+  updateGalleryButtons();
+});
+
+
+/* AI FOOD DISCOVERY DEMO */
+
+function generateAIResult() {
+  const cuisine = document.getElementById('aiCuisine').value;
+  const taste = document.getElementById('aiTaste').value;
+  const budget = document.getElementById('aiBudget').value;
+
+  let suggestions = '';
+
+  if (cuisine === 'Indian') {
+    suggestions = 'Explore Biryani, Paneer Tikka, or Masala Dosa.';
+  } else if (cuisine === 'Korean') {
+    suggestions = 'Explore Bibimbap, Tteokbokki, or Korean noodles.';
+  } else if (cuisine === 'American') {
+    suggestions = 'Explore Burgers, Sandwiches, or Loaded Fries.';
+  } else {
+    suggestions = 'Explore dishes across different cuisines.';
+  }
+
+  const output = document.getElementById('aiOutput');
+  output.style.display = 'block';
+
+  output.innerHTML = `
+    <strong>✦ Your selected preferences</strong>
+    <br><br>
+    Cuisine: ${cuisine}
+    <br>
+    Taste: ${taste}
+    <br>
+    Budget: ${budget}
+    <br><br>
+    <strong>Ideas to explore:</strong>
+    <br>
+    ${suggestions}
+    <br><br>
+    <small>
+      Illustrative concept only. These are not live
+      restaurant recommendations or verified prices.
+    </small>
+  `;
+}
+
+</script>
+
+</body>
+</html>
